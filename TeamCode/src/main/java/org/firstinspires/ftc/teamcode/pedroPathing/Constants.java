@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
-import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
@@ -17,12 +16,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-            .mass(11.3)
-            .forwardZeroPowerAcceleration(-44.95355110356294)
-            .lateralZeroPowerAcceleration(-80.39773923720654)
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.05, 0, 0, 0.023))
-            .headingPIDFCoefficients(new PIDFCoefficients(-0.8, 0,0.001,0))
-            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.008, 0.0, 0.0, 0.6, 0.023));
+            .mass(10.2)
+            .forwardZeroPowerAcceleration(-40.51491754293603)
+            .lateralZeroPowerAcceleration( -71.3605344580065)
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.08, 0, 0.02, 0.028));
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
             .rightFrontMotorName("frontRight")
@@ -30,23 +27,22 @@ public class Constants {
             .leftRearMotorName("backLeft")
             .leftFrontMotorName("frontLeft")
             .leftFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
-            .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .leftRearMotorDirection(DcMotorSimple.Direction.REVERSE)
             .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .xVelocity(73.11641278604823)
-            .yVelocity(55.56826902374509);
+            .rightRearMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .xVelocity(83.4078375549)
+            .yVelocity(65.790498348);
     public static PinpointConstants localizerConstants = new PinpointConstants()
-            .forwardPodY(-2.41)
-            .strafePodX(-4.91)
+            .forwardPodY(-5.25)
+            .strafePodX(6)
             .distanceUnit(DistanceUnit.INCH)
             .hardwareMapName("pinpoint")
             .encoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD)
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
-            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-    public static PathConstraints pathConstraints = new PathConstraints(0.99,
-            100,
-            1.6,
-            1);
+            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+
+
+    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1.6, 1);
 
 
     public static Follower createFollower(HardwareMap hardwareMap) {
@@ -55,5 +51,6 @@ public class Constants {
                 .pathConstraints(pathConstraints)
                 .mecanumDrivetrain(driveConstants)
                 .build();
+
     }
 }

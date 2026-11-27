@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.ServoGate;
 import org.firstinspires.ftc.teamcode.mechanisms.Transfer;
-@Disabled
 @TeleOp(name = "biobuzzTeleopV1")
 public class biobuzzTeleOpV1 extends OpMode {
     // Imports
@@ -20,7 +19,7 @@ public class biobuzzTeleOpV1 extends OpMode {
     private Intake intakeMotor;
     private Transfer transferMotor;
     private Launcher launcherMotor, counterRoller;
-    private ServoGate bench = new ServoGate();
+    //private ServoGate bench = new ServoGate();
     // create the booleans
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
@@ -43,7 +42,7 @@ public class biobuzzTeleOpV1 extends OpMode {
         counterRoller = new Launcher(hardwareMap);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 16.259 ,12.908, F);
         launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        bench.init(hardwareMap);
+        //bench.init(hardwareMap);
 // only use if necessary
         timer = new Timer();
         timer.resetTimer();
@@ -121,7 +120,7 @@ public class biobuzzTeleOpV1 extends OpMode {
 // gate stuff
 
         if (gamepad2.y) {
-            bench.setServoPos(-0.2);
+            //bench.setServoPos(-0.2);
         }
 
 // adding power to the launcher if dpad up is pressed

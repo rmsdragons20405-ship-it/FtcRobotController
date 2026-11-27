@@ -11,6 +11,7 @@ public class MecanumDrivetrain {
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");
         frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
     }
     public void drive(double y, double x, double s) {
         //Making variables to apply power to each motor
