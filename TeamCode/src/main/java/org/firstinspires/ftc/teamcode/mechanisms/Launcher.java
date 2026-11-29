@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class Launcher {
     private DcMotorEx launcher;
     private DcMotor counterRoller;
-    public double power = -0.6;
+    public double launcherPower = -0.6;
 
     public Launcher(HardwareMap hardwareMap) {
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
@@ -17,7 +17,7 @@ public class Launcher {
     }
 
     public void launcherOn() {
-        launcher.setPower(power);
+        launcher.setPower(launcherPower);
     }
 
     public void launcherOff() {
@@ -26,7 +26,7 @@ public class Launcher {
     }
 
     public void launcherReverse() {
-        launcher.setPower(-power);
+        launcher.setPower(-launcherPower);
 
     }
 
