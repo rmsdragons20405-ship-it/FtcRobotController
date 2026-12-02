@@ -24,10 +24,10 @@ public class biobuzzTeleOpV1 extends OpMode {
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
     private boolean isLauncherRunning = false;
-    public double highVelocity = 1350;
-    public double lowVelocity = 1350;
-    double P = 16.259;
-    double F = 12.908;
+    public double highVelocity = 1140;
+    public double lowVelocity = 900;
+    double P = 0;
+    double F = 0;
     double[] stepSizes = {10.0, 1.0, 0.1, 0.01, 0.001};
     int stepIndex = 1;
     double curTargetVelocity = highVelocity;
@@ -40,7 +40,7 @@ public class biobuzzTeleOpV1 extends OpMode {
         transferMotor = new Transfer(hardwareMap);
         launcherMotor = new Launcher(hardwareMap);
         counterRoller = new Launcher(hardwareMap);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 16.259 ,12.908, F);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0 ,0, F);
         launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         //bench.init(hardwareMap);
 // only use if necessary
@@ -60,7 +60,7 @@ public class biobuzzTeleOpV1 extends OpMode {
         boolean currentDpadUp = gamepad2.dpad_up;
         boolean currentDpadDown = gamepad2.dpad_down;
 
-        telemetry.addData("Laucher Speed", launcherMotor.power);
+        telemetry.addData("Laucher Speed", launcherMotor);
 
         drivetrain.drive(-gamepad1.left_stick_y, gamepad1.right_stick_x, gamepad1.left_stick_x);
 
@@ -124,19 +124,6 @@ public class biobuzzTeleOpV1 extends OpMode {
         }
 
 // adding power to the launcher if dpad up is pressed
-        if (currentDpadUp && !lastDpadUp) {
-            launcherMotor.power = Math.min(1.0, launcherMotor.power + 0.01);
-            if (isLauncherRunning) {
-                launcherMotor.launcherOn();
-            }
-        }
-// subtracting power to the launcher if dpad down is pressed
-        if (currentDpadDown && !lastDpadDown) {
-            launcherMotor.power = Math.max(0.0, launcherMotor.power - 0.01);
-            if (isLauncherRunning) {
-                launcherMotor.launcherOn();
-            }
-        }
 // reset the booleans
         lastDpadUp = currentDpadUp;
         lastDpadDown = currentDpadDown;
