@@ -26,8 +26,8 @@ public class biobuzzTeleOpV1 extends OpMode {
     private boolean isLauncherRunning = false;
     public double highVelocity = 1140;
     public double lowVelocity = 900;
-    double P = 0;
-    double F = 0;
+    double P = 1;
+    double F = 12;
     double[] stepSizes = {10.0, 1.0, 0.1, 0.01, 0.001};
     int stepIndex = 1;
     double curTargetVelocity = highVelocity;
